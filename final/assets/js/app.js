@@ -103,11 +103,11 @@ function HomeView() {
       <div class="info-grid">
         ${[
           ["姓名", INFO.name, ""],
-          ["科系班級", INFO.department, ""],
+          ["科系", INFO.department, ""],
           ["學校", INFO.school, INFO.semester],
           ["授課教師", INFO.teacher, INFO.course],
         ].map(([k, v, s]) => `
-          <div class="panel info-item reveal"><div class="k">${esc(k)}</div><div class="v">${esc(v || "待補充")}</div><div class="s">${esc(s || "")}</div></div>`).join("")}
+          <div class="panel info-item reveal"><div class="k">${esc(k)}</div><div class="v">${esc(v || "待補充")}</div>${s ? `<div class="s">${esc(s)}</div>` : ""}</div>`).join("")}
       </div>
     </section>
 

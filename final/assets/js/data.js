@@ -250,7 +250,7 @@ const ASSIGNMENTS = [
     title: "現代軟體工程課程作品集",
     subtitle: "本網站（原生 HTML / CSS / JavaScript）",
     type: "作品集網站",
-    status: "進行中",
+    status: "已完成",
     summary: "彙整本學期各週作業的靜態作品集網站：卡片總覽、依類型與技術篩選、詳細介紹頁與技術統計，部署於 GitHub Pages。",
     headline: "彙整成一個作品集網站",
     overview: "本站本身就是期末成品：把分散在各週資料夾的作業彙整為可瀏覽、可篩選、可統計的作品集。",
