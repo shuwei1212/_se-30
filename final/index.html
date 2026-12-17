@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="董書瑋 · 現代軟體工程課程作品集 — 資訊工程學系">
+  <title>董書瑋｜現代軟體工程作品集</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%2305070d'/%3E%3Ctext x='50' y='68' font-size='56' text-anchor='middle' fill='%2322d3ee' font-family='monospace'%3E~%3E%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./assets/css/style.css">
+</head>
+<body>
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div id="scroll-progress" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <nav class="nav container" aria-label="主導覽列">
+      <a class="brand" href="#/">
+        <span class="brand-mark" aria-hidden="true">~&gt;</span>
+        <span class="brand-text">董書瑋</span>
+      </a>
+      <button id="nav-toggle" class="nav-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="開啟選單">☰</button>
+      <div id="nav-links" class="nav-links">
+        <a href="#/" data-route="home">首頁</a>
+        <a href="#/works" data-route="works">作業總覽</a>
+        <a href="#/stats" data-route="stats">技術統計</a>
+        <a class="nav-cta" href="https://github.com/shuwei1212/_se-30" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="app" tabindex="-1"></main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p><span class="mono cyan">~&gt;</span> 董書瑋 · 資訊工程學系</p>
+      <p class="footer-sub">現代軟體工程課程作品集 — 原生 HTML / CSS / JavaScript，無框架、無後端。</p>
+      <p class="footer-sub mono" id="footer-year"></p>
+    </div>
+  </footer>
+
+  <button id="back-top" class="back-top" aria-label="回到頂部">↑</button>
+
+  <!-- 資料與邏輯分離：新增作業只改 data.js -->
+  <script src="./assets/js/data.js"></script>
+  <script src="./assets/js/app.js"></script>
+</body>
+</html>
