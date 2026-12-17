@@ -23,34 +23,29 @@ theorem add_succ (n m : MyNat) : add n (.succ m) = .succ (add n m) := by
 
 -- 3) 0 + n = n : needs induction on n
 theorem zero_add : (n : MyNat) -> add .zero n = n
-  | .zero => by
-      rfl
-  | .succ n => by
-      -- goal: add zero (succ n) = succ n
-      -- unfold def: add zero (succ n) = succ (add zero n)
-      -- IH: add zero n = n
-      simp [add, zero_add n]
+  | .zero => by rfl
+  | .succ n =>
+      -- goal (after unfolding add): succ (add .zero n) = succ n
+      -- IH: zero_add n : add .zero n = n
+      congrArg MyNat.succ (zero_add n)
 
--- 4) (succ n) + m = succ (n + m) : needs induction on m
-theorem succ_add (n m : MyNat) : add (.succ n) m = .succ (add n m) := by
-  induction m with
-  | zero => rfl
-  | succ m ih =>
-      -- goal: add (succ n) (succ m) = succ (add n (succ m))
-      simp [add, ih]
+-- 4) (succ n) + m = succ (n + m) : induction on m
+theorem succ_add (n : MyNat) : (m : MyNat) -> add (.succ n) m = .succ (add n m)
+  | .zero => by rfl
+  | .succ m =>
+      -- goal: succ (add (.succ n) m) = succ (succ (add n m))
+      congrArg MyNat.succ (succ_add n m)
 
 -- 5) commutativity: n + m = m + n : induction on m
-theorem add_comm (n m : MyNat) : add n m = add m n := by
-  induction m with
-  | zero =>
-      -- goal: add n zero = add zero n
-      simp [add, zero_add n]
-  | succ m ih =>
-      -- goal: add n (succ m) = add (succ m) n
-      simp [add, ih, succ_add m n]
-
--- sanity check (computed by Lean's evaluator)
-#eval add (.succ (.succ .zero)) (.succ .zero)   -- succ (succ (succ zero))
+theorem add_comm (n : MyNat) : (m : MyNat) -> add n m = add m n
+  | .zero =>
+      -- goal: add n .zero = add .zero n  i.e. n = add .zero n
+      (zero_add n).symm
+  | .succ m =>
+      -- goal: succ (add n m) = add (.succ m) n
+      -- ih  : add n m = add m n
+      -- succ_add m n : add (.succ m) n = succ (add m n)
+      Eq.trans (congrArg MyNat.succ (add_comm n m)) (succ_add m n).symm
 
 end MyNat
 
@@ -61,3 +56,6 @@ theorem and_swap (P Q : Prop) (h : P ∧ Q) : Q ∧ P := by
 -- the same proof written as an explicit term
 def and_swap_term (P Q : Prop) (h : P ∧ Q) : Q ∧ P :=
   ⟨h.2, h.1⟩
+
+#check MyNat.add_comm
+#check and_swap
