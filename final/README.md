@@ -5,6 +5,21 @@
 - 無框架（沒有 React / Vue / Next.js）、無後端、無資料庫
 - 所有路徑皆為相對路徑（`./assets/...`、`#/works`），部署到 GitHub Pages 子路徑（例如 `https://<user>.github.io/<repo>/final/`）也能正常運作
 
+## 期末成果展示網站
+
+GitHub Pages 線上版：
+https://shuwei1212.github.io/_se-30/final/
+
+網站原始碼：
+https://github.com/shuwei1212/_se-30/tree/main/final
+
+本機預覽：
+
+cd final
+python -m http.server 8000
+
+開啟 http://localhost:8000
+
 ## 目錄結構
 
 ```text
@@ -28,39 +43,6 @@ final/
 | `#/work/01` | 作業詳細頁：作業名稱主標題＋概述＋重點條列（粗體引言與行內程式碼），側欄顯示資料清單與 GitHub 連結按鈕 |
 | `#/stats` | 技術統計：依技術／類型／工具自動計算的長條圖 |
 
-## 本機預覽
-
-任選一種方式即可（**不要**用 `file://` 直接開 `index.html`，瀏覽器對本機檔案的模組／路徑限制可能造成異常；用本機伺服器最穩定）：
-
-```sh
-# 方式一：Python（任何有 Python 的電腦）
-cd final
-python -m http.server 8000
-# 開啟 http://localhost:8000
-```
-
-```sh
-# 方式二：Node.js（免安裝套件，用 npx）
-cd final
-npx serve .
-# 或
-npx http-server -p 8000
-```
-
-在 VS Code 的話，也可安裝 Live Server 擴充，右鍵 `final/index.html` → *Open with Live Server*。
-
-## 部署到 GitHub Pages
-
-1. 把本 repo（含 `final/`）push 到 GitHub。
-2. 到 repo 的 **Settings → Pages**：
-   - **第一種（推薦，網址含 `/final/`）**：Source 選擇分支的 `/ (root)`，
-     網站網址為 `https://<使用者>.github.io/<repo>/final/`，
-     本專案的相對路徑已針對這種子路徑部署設計，可直接運作。
-   - **第二種（網址在根目錄）**：GitHub Pages 傳統版只能選 repo 根目錄或 `/docs`。
-     若想讓作品集出現在網站根目錄，請把 `final/` 內的檔案複製到 repo 根目錄
-     （或改用 GitHub Actions 部署，細節可搜尋 GitHub Pages Actions 範例）。
-3. 等待 Pages 建置完成，用畫面上的網址開啟確認。
-
 ## 如何新增 / 修改作業資料
 
 全部集中在 `assets/js/data.js`，不需改 `app.js`：
@@ -71,12 +53,6 @@ npx http-server -p 8000
 4. `repoUrl`（`SITE_INFO`）：已連結到本 repo，換 repo 時只改這一處。
 
 每份作業目前的欄位都依各作業 `README.md` 與實際檔案填寫；尚未提供的內容一律留 `null` 或顯示「待補充」，不會捏造。
-
-## 待補充資料清單
-
-以下欄位在 `assets/js/data.js` 標示為 `TODO` / `null`，補上後網站會自動顯示：
-
-- [ ] 10 號套件正式發布連結（npm / JSR）
 
 ## 設計與效能說明
 
