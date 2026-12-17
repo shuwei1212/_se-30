@@ -1,0 +1,9 @@
+{
+  "name": "@se30/create-cf-guestbook",
+  "version": "0.1.0",
+  "license": "MIT",
+  "exports": "./src/index.mjs",
+  "publish": {
+    "include": ["src", "template", "README.md", "LICENSE", "jsr.json"]
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "name": "create-cf-guestbook",
+  "version": "0.1.0",
+  "description": "Scaffold a Cloudflare Workers + D1 guestbook app (based on se30/09).",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "create-cf-guestbook": "./src/cli.mjs"
+  },
+  "exports": {
+    ".": "./src/index.mjs"
+  },
+  "files": [
+    "src",
+    "template",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --check src/cli.mjs && node --check src/index.mjs"
+  },
+  "keywords": [
+    "cloudflare",
+    "workers",
+    "d1",
+    "guestbook",
+    "scaffold",
+    "template"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://example.invalid/se30.git"
+  }
+}
