@@ -1,0 +1,49 @@
+﻿<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cloudflare Guestbook</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <main class="wrap">
+    <header class="hero">
+      <p class="tag">Cloudflare Workers + D1 + Static Assets</p>
+      <h1>留言板 Guestbook</h1>
+      <p class="sub">一個可部署到 Cloudflare 的最小全端範例：前端靜態頁面 + Worker API + D1 資料庫。</p>
+    </header>
+
+    <section class="card">
+      <h2>留下訊息</h2>
+      <form id="form">
+        <label>名稱
+          <input id="name" name="name" maxlength="40" placeholder="你的名字" required />
+        </label>
+        <label>訊息
+          <textarea id="message" name="message" maxlength="280" rows="4" placeholder="想說的話..." required></textarea>
+        </label>
+        <div class="row">
+          <button type="submit" id="submitBtn">送出</button>
+          <span id="status" class="status" aria-live="polite"></span>
+        </div>
+      </form>
+    </section>
+
+    <section class="card">
+      <div class="row space">
+        <h2>最新留言</h2>
+        <button id="refresh" class="ghost" type="button">重新整理</button>
+      </div>
+      <ul id="list" class="list"></ul>
+      <p id="empty" class="muted" hidden>目前還沒有留言，來當第一個吧。</p>
+    </section>
+
+    <footer class="foot">
+      <span>API: <code>/api/messages</code></span>
+      <span id="health" class="muted">checking...</span>
+    </footer>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>
